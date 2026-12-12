@@ -1,0 +1,15 @@
+{
+  "name": "distilled-github-actions",
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "bun scripts/generate.ts && bun fmt --no-script src"
+  },
+  "dependencies": {
+    "effect": "4.1.2",
+    "yaml": "2.9.1"
+  }
+}
