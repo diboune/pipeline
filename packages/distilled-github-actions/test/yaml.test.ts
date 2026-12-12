@@ -1,7 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import * as Effect from "effect/Effect";
 import * as YAML from "yaml";
-import { decodeWorkflow, encodeWorkflow, Expr, type Workflow } from "../src/index.ts";
+import { decodeWorkflow, encodeWorkflow, Expression, type Workflow } from "../src/index.ts";
 
 const ci = `
 name: CI
@@ -57,8 +57,8 @@ describe("workflow YAML", () => {
       on: "push",
       jobs: {
         test: {
-          "runs-on": new Expr<"matrix">("matrix.os"),
-          steps: [{ run: "bun test", if: new Expr<"success">("success()") }],
+          "runs-on": new Expression.Expr<"matrix">("matrix.os"),
+          steps: [{ run: "bun test", if: new Expression.Expr<"success">("success()") }],
         },
       },
     };

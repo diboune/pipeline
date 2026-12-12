@@ -110,10 +110,11 @@ const generate = async (input: string, output: string, header: string) => {
     const builtin = builtins[ref];
     if (ref === "string") {
       return context
-        ? `Schema.Union([${stringSchema(context)}, Expression])`
+        ? `Schema.Union([${stringSchema(context)}, ExprFromString])`
         : stringSchema(context);
     }
-    if (builtin) return context ? `Schema.Union([${builtin.schema}, Expression])` : builtin.schema;
+    if (builtin)
+      return context ? `Schema.Union([${builtin.schema}, ExprFromString])` : builtin.schema;
     const id = generic.has(ref) && context ? `${pascal(ref)}InContext` : pascal(ref);
     return `Schema.suspend(() => ${id})`;
   };
@@ -189,7 +190,7 @@ const generate = async (input: string, output: string, header: string) => {
     const comment = doc(definition.description);
     const schema = (context: string | undefined) => {
       const { schema } = body(definition, context);
-      return context ? `Schema.Union([${schema}, Expression])` : schema;
+      return context ? `Schema.Union([${schema}, ExprFromString])` : schema;
     };
     if (!generic.has(name)) {
       return [
@@ -213,7 +214,7 @@ const generate = async (input: string, output: string, header: string) => {
   ];
 
   const imports = (code: string) => {
-    const used = ["Context", "E", "Expression", "Text"].filter((name) =>
+    const used = ["Context", "E", "ExprFromString", "Text"].filter((name) =>
       new RegExp(`\\b${name}\\b`).test(code),
     );
     const names = used.map((name) => (name === "Context" || name === "E" ? `type ${name}` : name));
